@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  Pantalla principal — Dashboard con sidebar de navegación.
+
+  Composición:
+    - Izquierda: Sidebar institucional oscuro con logo, navegación y tarjeta de usuario
+    - Centro:    Área de contenido con banner de bandera + bienvenida + KPIs
+
+  Controller: PrincipalController
+  Cambio clave: MenuBar → Sidebar con Buttons (mismos onAction)
+-->
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.gbarillas.inventariorrhh.controller.PrincipalController"
+            prefWidth="1200" prefHeight="750">
+
+    <!-- ═══════════ SIDEBAR IZQUIERDO ═══════════ -->
+    <left>
+        <VBox styleClass="sidebar" spacing="0">
+
+            <!-- Logo / Escudo institucional -->
+            <VBox styleClass="sidebar-logo-box" alignment="CENTER" spacing="8">
+                <ImageView fx:id="imgEscudo" fitWidth="60" fitHeight="60" preserveRatio="true"
+                           smooth="true" cache="true">
+                    <image>
+                        <Image url="@../images/escudo_congreso.png" backgroundLoading="true"/>
+                    </image>
+                </ImageView>
+                <Label text="INVENTARIO RR.HH."
+                       style="-fx-text-fill: #c59b27; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+                <Label text="Congreso de la República"
+                       style="-fx-text-fill: rgba(255,255,255,0.55); -fx-font-size: 10px;"/>
+            </VBox>
+
+            <!-- Separador dorado -->
+            <Region styleClass="sidebar-divider"/>
+
+            <!-- ── SECCIÓN: Operaciones ── -->
+            <Label text="OPERACIONES" styleClass="sidebar-section-label"/>
+
+            <Button fx:id="btnRegistrarVisita" text="📋  Registrar Visita"
+                    styleClass="sidebar-btn" onAction="#onRegistrarVisita"/>
+
+            <Button fx:id="btnBuscarVisitas" text="🔍  Buscar Visitas"
+                    styleClass="sidebar-btn" onAction="#onBuscarVisitas"/>
+
+            <Button fx:id="btnInventarioMensual" text="📦  Inventario y Kardex"
+                    styleClass="sidebar-btn" onAction="#onInventarioMensual"/>
+
+            <Button fx:id="btnBienesPatrimoniales" text="🏛  Bienes Patrimoniales"
+                    styleClass="sidebar-btn" onAction="#onBienesPatrimoniales"/>
+
+            <Button fx:id="btnReportes" text="📊  Reportes"
+                    styleClass="sidebar-btn" onAction="#onReportes"/>
+
+            <Button fx:id="btnCalendario" text="📅  Calendario"
+                    styleClass="sidebar-btn" onAction="#onCalendario"/>
+
+            <Button fx:id="btnCompras" text="🛒  Compras"
+                    styleClass="sidebar-btn" onAction="#onCompras"/>
+
+            <!-- Separador -->
+            <Region prefHeight="4"/>
+            <Region styleClass="sidebar-divider"/>
+
+            <!-- ── SECCIÓN: Administración (solo ENCARGADO/DEV) ── -->
+            <VBox fx:id="pnlAdministracion" spacing="0">
+                <Label text="ADMINISTRACIÓN" styleClass="sidebar-section-label"/>
+                <Button fx:id="btnNotificaciones" text="🔔  Notificaciones"
+                        styleClass="sidebar-btn" onAction="#onNotificaciones"/>
+                <Button fx:id="btnGestionUsuarios" text="👤  Gestión de Usuarios"
+                        styleClass="sidebar-btn" onAction="#onGestionUsuarios"/>
+                <Region styleClass="sidebar-divider"/>
+            </VBox>
+
+            <!-- Spacer flexible -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- ── Tarjeta de usuario ── -->
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="12" right="16" bottom="16" left="16"/>
+                </padding>
+                <VBox styleClass="sidebar-user-card" spacing="4">
+                    <Label fx:id="lblWelcome" text="Usuario"
+                           styleClass="sidebar-user-name"/>
+                    <Label fx:id="lblAttendant" text=""
+                           styleClass="sidebar-user-role"/>
+                </VBox>
+
+                <Button text="Cerrar Sesión" styleClass="sidebar-logout-btn"
+                        onAction="#onCerrarSesion"/>
+            </VBox>
+
+        </VBox>
+    </left>
+
+    <!-- ═══════════ CONTENIDO CENTRAL ═══════════ -->
+    <center>
+        <StackPane>
+            <VBox styleClass="content-host" spacing="0">
+
+            <!-- Banner con bandera de Guatemala -->
+            <StackPane fx:id="bannerPane" styleClass="banner-pane" minHeight="200" prefHeight="220">
+                <ImageView fx:id="imgBandera" preserveRatio="false"
+                           smooth="true" cache="true"
+                           StackPane.alignment="CENTER">
+                    <image>
+                        <Image url="@../images/bandera_guatemala.jpg" backgroundLoading="true"/>
+                    </image>
+                </ImageView>
+
+                <!-- Overlay degradado -->
+                <Region style="-fx-background-color: linear-gradient(to bottom, rgba(12,30,51,0.15), rgba(12,30,51,0.80));" />
+
+                <!-- Texto sobre el banner -->
+                <VBox alignment="BOTTOM_LEFT" spacing="4"
+                      StackPane.alignment="BOTTOM_LEFT">
+                    <padding>
+                        <Insets top="20" right="30" bottom="24" left="30"/>
+                    </padding>
+                    <Label fx:id="lblBannerWelcome"
+                           text="Bienvenido al Sistema de Inventario"
+                           styleClass="banner-title"/>
+                    <Label fx:id="lblBannerRole"
+                           text="Dirección de Recursos Humanos — Congreso de la República"
+                           styleClass="banner-subtitle"/>
+                </VBox>
+            </StackPane>
+
+            <!-- Área de KPIs / Info -->
+            <VBox spacing="20">
+                <padding>
+                    <Insets top="24" right="30" bottom="24" left="30"/>
+                </padding>
+
+                <Label text="Panel de Control" styleClass="section-title"/>
+
+                <!-- Fila de tarjetas estadísticas -->
+                <HBox spacing="16">
+                    <!-- Card 1 -->
+                    <VBox styleClass="stat-card" spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="📋" styleClass="stat-icon"/>
+                        <Label text="Visitas" styleClass="stat-caption"/>
+                        <Label text="Módulo de registro y búsqueda de visitas"
+                               styleClass="text-muted" style="-fx-font-size: 11px;" wrapText="true"/>
+                    </VBox>
+
+                    <!-- Card 2 -->
+                    <VBox styleClass="stat-card" spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="📦" styleClass="stat-icon"/>
+                        <Label text="Inventario" styleClass="stat-caption"/>
+                        <Label text="Control mensual de inventario y kardex"
+                               styleClass="text-muted" style="-fx-font-size: 11px;" wrapText="true"/>
+                    </VBox>
+
+                    <!-- Card 3 -->
+                    <VBox styleClass="stat-card" spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="🏛" styleClass="stat-icon"/>
+                        <Label text="Bienes" styleClass="stat-caption"/>
+                        <Label text="Resguardo y verificación de bienes patrimoniales"
+                               styleClass="text-muted" style="-fx-font-size: 11px;" wrapText="true"/>
+                    </VBox>
+
+                    <!-- Card 4 -->
+                    <VBox styleClass="stat-card" spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="📊" styleClass="stat-icon"/>
+                        <Label text="Reportes" styleClass="stat-caption"/>
+                        <Label text="Gestión y auditoría de reportes institucionales"
+                               styleClass="text-muted" style="-fx-font-size: 11px;" wrapText="true"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Membrete institucional -->
+                <VBox alignment="CENTER" spacing="6">
+                    <padding>
+                        <Insets top="10"/>
+                    </padding>
+                    <Separator/>
+                    <Region prefHeight="6"/>
+                    <ImageView fitWidth="480" fitHeight="90" preserveRatio="true"
+                               smooth="true" cache="true" opacity="1.0">
+                        <image>
+                            <Image url="@../images/membrete_congreso.png" backgroundLoading="true"/>
+                        </image>
+                    </ImageView>
+                </VBox>
+            </VBox>
+
+            </VBox>
+
+            <!-- Botón flotante de Configuraciones (esquina inferior derecha) -->
+            <Button fx:id="btnConfiguracion" text="⚙"
+                    styleClass="btn-gold,gear-btn"
+                    onAction="#onConfiguracion"
+                    accessibleText="Configuraciones"
+                    StackPane.alignment="BOTTOM_RIGHT">
+                <StackPane.margin>
+                    <Insets bottom="20" right="24"/>
+                </StackPane.margin>
+            </Button>
+        </StackPane>
+    </center>
+
+</BorderPane>

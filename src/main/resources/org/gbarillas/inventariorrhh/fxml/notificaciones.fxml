@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="rootPane" prefHeight="750.0" prefWidth="1200.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.gbarillas.inventariorrhh.controller.NotificacionesController">
+
+    <!-- Encabezado institucional -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="page-header">
+            <VBox spacing="2.0">
+                <Label text="Notificaciones del Sistema" styleClass="page-title"/>
+                <Label text="Eliminación de materiales · Solo ENCARGADO y DESARROLLADOR" styleClass="page-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblUsuarioHeader" styleClass="page-subtitle" style="-fx-font-weight: bold;" />
+            <Button onAction="#onVolver" text="← Volver al Menú" styleClass="btn-back"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="14.0" styleClass="page-body">
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="card"
+                  style="-fx-padding: 12 16;">
+                <Label text="Solicitudes de Eliminación de Materiales" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblPendientes" text="Pendientes: 0" styleClass="badge-danger"/>
+                <Label fx:id="lblTotal" text="Total: 0" styleClass="badge-info"/>
+                <Button onAction="#onRefrescar" text="🔄 Actualizar" styleClass="btn-primary,btn-sm"/>
+            </HBox>
+
+            <VBox spacing="6.0" VBox.vgrow="ALWAYS" styleClass="card">
+                <Label text="Solo el ENCARGADO y el DESARROLLADOR ven estas notificaciones. La eliminación definitiva borra el material y sus líneas de kardex, visitas, compras, ingresos, mermas y carnets. Las cabeceras de visitas, solicitudes e ingresos se conservan como documentos administrativos."
+                       wrapText="true" styleClass="text-muted" style="-fx-font-size: 12px;"/>
+
+                <TableView fx:id="tableNotificaciones" VBox.vgrow="ALWAYS" prefHeight="300.0">
+                    <columns>
+                        <TableColumn fx:id="colFecha" prefWidth="150.0" text="Fecha y hora" />
+                        <TableColumn fx:id="colSolicitadoPor" prefWidth="260.0" text="Solicitado por" />
+                        <TableColumn fx:id="colMaterial" prefWidth="220.0" text="Material" />
+                        <TableColumn fx:id="colCodigo" prefWidth="110.0" text="Código" />
+                        <TableColumn fx:id="colEstado" prefWidth="130.0" text="Notificación" />
+                        <TableColumn fx:id="colHistorial" prefWidth="160.0" text="Historial" />
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                </TableView>
+            </VBox>
+
+            <VBox spacing="8.0" VBox.vgrow="ALWAYS" styleClass="card">
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Label text="Detalle y desglose de movimientos" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button fx:id="btnMarcarLeida" onAction="#onMarcarLeida"
+                            text="✔ Marcar leída" styleClass="btn-secondary,btn-sm" disable="true"/>
+                    <Button fx:id="btnEliminarNotificacion" onAction="#onEliminarNotificacion"
+                            text="🗑 Eliminar notificación" styleClass="btn-danger,btn-sm" disable="true"/>
+                    <Button fx:id="btnEliminarHistorial" onAction="#onEliminarHistorial"
+                            text="🧹 Eliminar definitivamente el historial del material"
+                            styleClass="btn-danger" disable="true"/>
+                </HBox>
+
+                <TextArea fx:id="txtDetalleNotificacion" editable="false" wrapText="true"
+                          prefRowCount="8" VBox.vgrow="ALWAYS"
+                          promptText="Seleccione una notificación para ver el detalle completo y el desglose de movimientos."
+                          styleClass="surface-muted"
+                          style="-fx-font-family: 'Consolas'; -fx-font-size: 12px;"/>
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

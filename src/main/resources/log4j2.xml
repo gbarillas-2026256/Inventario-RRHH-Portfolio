@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  POI 5.4 usa Log4j2. La aplicacion no necesita logs de POI en consola:
+  los errores de negocio se muestran con la clase Errores.
+-->
+<Configuration status="OFF">
+    <Loggers>
+        <Root level="off"/>
+    </Loggers>
+</Configuration>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.DialogPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  Ventana de Configuraciones.
+  Controller: SettingsController
+  Se muestra como Dialog modal desde la pantalla principal.
+-->
+<DialogPane xmlns:fx="http://javafx.com/fxml"
+            fx:id="dialogPane"
+            fx:controller="org.gbarillas.inventariorrhh.controller.SettingsController"
+            prefWidth="560"
+            styleClass="settings-dialog">
+
+    <content>
+        <VBox spacing="18">
+            <padding>
+                <Insets top="18" right="24" bottom="10" left="24"/>
+            </padding>
+
+            <!-- ── Apariencia (todos los roles) ── -->
+            <VBox spacing="6">
+                <Label text="Apariencia" styleClass="settings-section-title"/>
+                <Label text="El cambio se aplica al instante en todas las ventanas."
+                       styleClass="settings-hint" wrapText="true"/>
+                <CheckBox fx:id="chkModoOscuro" text="Modo oscuro"/>
+            </VBox>
+
+            <Separator/>
+
+            <!-- ── Respaldo (MANAGER / DEVELOPER, incluido TESTER enmascarado) ── -->
+            <VBox fx:id="pnlRespaldo" spacing="6">
+                <Label text="Copia de seguridad local" styleClass="settings-section-title"/>
+                <Label text="Solo afecta el respaldo automático de este equipo. Horario fijo: 16:00 a 16:20 (hora local)."
+                       styleClass="settings-hint" wrapText="true"/>
+
+                <RadioButton fx:id="rbDiario" text="Diario"/>
+                <RadioButton fx:id="rbSemanal" text="Semanal (solo viernes)"/>
+                <RadioButton fx:id="rbMensual" text="Mensual (último día hábil del mes)"/>
+                <RadioButton fx:id="rbSinRespaldo" text="Sin respaldo (desactiva todas las copias)"/>
+
+                <Label text="La retención (7 diarios, 4 semanales, 12 mensuales) no cambia. Las copias semanales y mensuales se crean solo si el respaldo cae en viernes o en el último día hábil."
+                       styleClass="settings-hint" wrapText="true">
+                    <VBox.margin>
+                        <Insets top="4"/>
+                    </VBox.margin>
+                </Label>
+            </VBox>
+
+            <!-- ── Aviso de permiso o de modo de prueba ── -->
+            <Label fx:id="lblSinPermiso"
+                   text="Las opciones de respaldo están reservadas para ENCARGADO y DESARROLLADOR."
+                   styleClass="settings-hint" wrapText="true"
+                   visible="false" managed="false"/>
+        </VBox>
+    </content>
+</DialogPane>

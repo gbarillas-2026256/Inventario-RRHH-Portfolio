@@ -1,0 +1,21 @@
+﻿# Credenciales y configuración local (nunca al repositorio)
+app.properties
+*.env
+config.local.*
+# Resultados y temporales
+resultado_pruebas.txt
+prueba/
+*.log
+*.zip
+# Java, Maven y NetBeans
+target/
+build/
+dist/
+nbproject/private/
+# Editor y sistema
+.idea/
+*.iml
+Thumbs.db
+resultado_*.txt
+# Documentos externos de trabajo
+geo-seo-claude/

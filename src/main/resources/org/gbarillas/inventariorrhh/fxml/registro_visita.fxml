@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="rootPane" xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.gbarillas.inventariorrhh.controller.RegistroVisitaController">
+
+    <!-- Encabezado institucional -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="page-header">
+            <VBox spacing="2.0">
+                <Label text="Registro de Visitas y Entregas" styleClass="page-title"/>
+                <Label text="Congreso de la República · Recursos Humanos" styleClass="page-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblAtendiendoHeader" styleClass="page-subtitle" style="-fx-font-weight: bold;" />
+            <Button onAction="#onVolver" text="← Volver al Menú" styleClass="btn-back"/>
+        </HBox>
+    </top>
+
+    <!-- Contenido central -->
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="false">
+            <content>
+                <VBox spacing="14.0" styleClass="page-body">
+
+                    <!-- SECCIÓN 1: Datos del Empleado -->
+                    <VBox spacing="10.0" styleClass="card">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label text="1. Datos del Empleado Solicitante" styleClass="section-title"/>
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblSugerencia" text="" styleClass="text-muted" style="-fx-font-size: 11px;" />
+                        </HBox>
+
+                        <GridPane hgap="12.0" vgap="8.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="100.0" prefWidth="120.0" />
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="140.0" />
+                                <ColumnConstraints minWidth="90.0" prefWidth="110.0" />
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="140.0" />
+                                <ColumnConstraints minWidth="80.0" prefWidth="90.0" />
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" />
+                            </columnConstraints>
+
+                            <!-- Fila 0 -->
+                            <Label text="ID Empleado:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <HBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <TextField fx:id="txtEmpleadoId" promptText="Ej. 11012" HBox.hgrow="ALWAYS" />
+                                <Button onAction="#onBuscarSugerencia" text="Buscar" styleClass="btn-primary,btn-sm"/>
+                            </HBox>
+
+                            <Label text="Renglón:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                            <TextField fx:id="txtRenglon" promptText="011, 022, 029..." GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                            <Label text="Teléfono:" GridPane.columnIndex="4" GridPane.rowIndex="0" />
+                            <TextField fx:id="txtTelefono" promptText="Opcional" GridPane.columnIndex="5" GridPane.rowIndex="0" />
+
+                            <!-- Fila 1 -->
+                            <Label text="Primer Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <TextField fx:id="txtNombre1" promptText="Obligatorio" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                            <Label text="Segundo Nombre:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                            <TextField fx:id="txtNombre2" promptText="Opcional" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                            <Label text="Ubicación Física:" GridPane.columnIndex="4" GridPane.rowIndex="1" />
+                            <TextField fx:id="txtUbicacion" promptText="Departamento / Oficina" GridPane.columnIndex="5" GridPane.rowIndex="1" />
+
+                            <!-- Fila 2 -->
+                            <Label text="Primer Apellido:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <TextField fx:id="txtApellido1" promptText="Obligatorio" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                            <Label text="Segundo Apellido:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                            <TextField fx:id="txtApellido2" promptText="Opcional" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                        </GridPane>
+                    </VBox>
+
+                    <!-- SECCIÓN 2: TabPane con Material y Carnet -->
+                    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="NEVER" minHeight="310.0" prefHeight="310.0">
+
+                        <!-- Pestaña 1: Material (Consumibles) -->
+                        <Tab text="📦 Material (Consumibles)">
+                            <VBox spacing="10.0" style="-fx-padding: 14px;">
+                                <GridPane hgap="12.0" vgap="8.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="100.0" prefWidth="120.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                                        <ColumnConstraints minWidth="100.0" prefWidth="120.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" minWidth="160.0" />
+                                        <ColumnConstraints minWidth="70.0" prefWidth="80.0" />
+                                        <ColumnConstraints minWidth="80.0" prefWidth="100.0" />
+                                    </columnConstraints>
+
+                                    <Label text="Material:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="cmbMaterial" maxWidth="Infinity" promptText="Seleccionar material" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                    <Label text="Operación:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="cmbOperacionMaterial" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                                    <Label text="Cantidad:" GridPane.columnIndex="4" GridPane.rowIndex="0" />
+                                    <TextField fx:id="txtCantidadMaterial" text="1" GridPane.columnIndex="5" GridPane.rowIndex="0" />
+                                </GridPane>
+
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <Label text="Observaciones:" />
+                                    <TextField fx:id="txtObsMaterial" promptText="Notas adicionales (opcional)" HBox.hgrow="ALWAYS" />
+                                    <Button onAction="#onAgregarMaterial" text="+ Agregar Material" styleClass="btn-primary"/>
+                                </HBox>
+                            </VBox>
+                        </Tab>
+
+                        <!-- Pestaña 2: Carnet de Identificación -->
+                        <Tab text="🪪 Carnet de Identificación">
+                            <VBox spacing="10.0" style="-fx-padding: 14px;">
+                                <GridPane hgap="12.0" vgap="8.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="110.0" prefWidth="130.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" minWidth="180.0" />
+                                        <ColumnConstraints minWidth="110.0" prefWidth="130.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" minWidth="180.0" />
+                                    </columnConstraints>
+
+                                    <!-- Fila 0 -->
+                                    <Label text="Material Carné:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="cmbMaterialCarnet" maxWidth="Infinity" promptText="Seleccionar carné" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                    <Label text="Tipo de Emisión:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="cmbTipoEmisionCarnet" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                                    <!-- Fila 1 -->
+                                    <Label text="Código del Carné:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                    <TextField fx:id="txtCodigoCarnet" promptText="Código impreso en la tarjeta" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                    <Label text="Impreso Por:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                    <ComboBox fx:id="cmbImpresor" maxWidth="Infinity" promptText="Quién imprimió" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                                    <!-- Fila 2: Campo condicional para denuncia -->
+                                    <Label fx:id="lblDenuncia" text="No. de Denuncia:" GridPane.columnIndex="0" GridPane.rowIndex="2" visible="false" managed="false" />
+                                    <TextField fx:id="txtNumeroDenuncia" promptText="Obligatorio para reposición" GridPane.columnIndex="1" GridPane.rowIndex="2" visible="false" managed="false" />
+
+                                    <Label fx:id="lblMotivoDenuncia" text="Motivo:" GridPane.columnIndex="2" GridPane.rowIndex="2" visible="false" managed="false" />
+                                    <Label fx:id="lblMotivoInfo" text="" GridPane.columnIndex="3" GridPane.rowIndex="2" visible="false" managed="false"
+                                           styleClass="text-danger" style="-fx-font-weight: bold;" />
+                                </GridPane>
+
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <Label text="Observaciones:" />
+                                    <TextField fx:id="txtObsCarnet" promptText="Notas adicionales (opcional)" HBox.hgrow="ALWAYS" />
+                                    <Button onAction="#onAgregarCarnet" text="+ Agregar Carnet" styleClass="btn-gold"/>
+                                </HBox>
+                            </VBox>
+                        </Tab>
+                    </TabPane>
+
+                    <!-- SECCIÓN 3: Tabla de Líneas de la Visita -->
+                    <VBox spacing="8.0" VBox.vgrow="ALWAYS" styleClass="card">
+                        <Label text="3. Líneas a Despachar en esta Visita" styleClass="section-title"/>
+
+                        <TableView fx:id="tableLineas" VBox.vgrow="ALWAYS" prefHeight="150.0">
+                            <columns>
+                                <TableColumn fx:id="colCategoria" prefWidth="90.0" text="Tipo" />
+                                <TableColumn fx:id="colMat" prefWidth="200.0" text="Material" />
+                                <TableColumn fx:id="colOperacion" prefWidth="140.0" text="Operación / Motivo" />
+                                <TableColumn fx:id="colCant" prefWidth="70.0" text="Cantidad" />
+                                <TableColumn fx:id="colDetalle" prefWidth="250.0" text="Detalle (Código / Impresor / Denuncia)" />
+                                <TableColumn fx:id="colObs" prefWidth="180.0" text="Observaciones" />
+                            </columns>
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                            </columnResizePolicy>
+                        </TableView>
+
+                        <!-- Botones de pie de tabla -->
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <padding><Insets top="6.0" /></padding>
+                            <Button onAction="#onQuitarLinea" text="− Quitar Línea Seleccionada" styleClass="btn-danger,btn-sm"/>
+                            <Button onAction="#onLimpiarLineas" text="Limpiar Todas las Líneas" styleClass="btn-secondary,btn-sm"/>
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblContadorLineas" text="Líneas en la visita: 0" styleClass="text-bold"/>
+                            <Button onAction="#onConfirmarVisita" text="✔ Confirmar y Guardar Visita"
+                                    styleClass="btn-success" style="-fx-font-size: 14px; -fx-padding: 8 20;"/>
+                        </HBox>
+                    </VBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

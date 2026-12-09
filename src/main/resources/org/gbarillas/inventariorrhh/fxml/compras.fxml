@@ -1,0 +1,951 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:id="root"
+            fx:controller="org.gbarillas.inventariorrhh.controller.ComprasController"
+            prefWidth="1250" prefHeight="800"
+            styleClass="compras-root">
+
+    <!-- ═══════════════════ CABECERA ═══════════════════ -->
+    <top>
+        <VBox styleClass="compras-header" spacing="0">
+            <padding>
+                <Insets top="14" right="22" bottom="14" left="22"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <Button text="←  Volver" styleClass="btn-compras-volver" onAction="#onVolver"/>
+                <VBox spacing="2">
+                    <Label text="🛒  Compras, ingresos y devoluciones" styleClass="compras-title"/>
+                    <Label text="Solicitudes de compra, recepción de material, proveedores y auditoría"
+                           styleClass="compras-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblSesion" text="Sesión" styleClass="compras-session-chip"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox styleClass="compras-content" spacing="12">
+            <padding>
+                <Insets top="14" right="18" bottom="14" left="18"/>
+            </padding>
+
+            <!-- ═══════════════════ INDICADORES ═══════════════════ -->
+            <HBox styleClass="compras-kpi-strip" spacing="10">
+                <VBox styleClass="stat-card compras-kpi" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="📋" styleClass="compras-kpi-icon"/>
+                        <VBox spacing="1">
+                            <Label text="SOLICITUDES" styleClass="stat-caption"/>
+                            <Label fx:id="lblKpiSolicitudes" text="0" styleClass="stat-value compras-kpi-value"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+                <VBox styleClass="stat-card compras-kpi" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="⏳" styleClass="compras-kpi-icon"/>
+                        <VBox spacing="1">
+                            <Label text="PENDIENTES" styleClass="stat-caption"/>
+                            <Label fx:id="lblKpiPendientes" text="0"
+                                   styleClass="stat-value compras-kpi-value text-warning"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+                <VBox styleClass="stat-card compras-kpi" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="✅" styleClass="compras-kpi-icon"/>
+                        <VBox spacing="1">
+                            <Label text="RECIBIDAS" styleClass="stat-caption"/>
+                            <Label fx:id="lblKpiRecibidas" text="0"
+                                   styleClass="stat-value compras-kpi-value text-success"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+                <VBox styleClass="stat-card compras-kpi" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="📥" styleClass="compras-kpi-icon"/>
+                        <VBox spacing="1">
+                            <Label text="INGRESOS" styleClass="stat-caption"/>
+                            <Label fx:id="lblKpiIngresos" text="0"
+                                   styleClass="stat-value compras-kpi-value state-info"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+                <VBox styleClass="stat-card compras-kpi" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="↩" styleClass="compras-kpi-icon"/>
+                        <VBox spacing="1">
+                            <Label text="DEVOLUCIONES" styleClass="stat-caption"/>
+                            <Label fx:id="lblKpiDevoluciones" text="0"
+                                   styleClass="stat-value compras-kpi-value text-gold"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+                <VBox styleClass="stat-card compras-kpi" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="🏢" styleClass="compras-kpi-icon"/>
+                        <VBox spacing="1">
+                            <Label text="PROVEEDORES" styleClass="stat-caption"/>
+                            <Label fx:id="lblKpiProveedores" text="0"
+                                   styleClass="stat-value compras-kpi-value text-primary"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <!-- ═══════════════════ PESTAÑAS ═══════════════════ -->
+            <TabPane fx:id="tabPane" styleClass="tab-pane-compras"
+                     tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+
+                <!-- ================= SOLICITUDES ================= -->
+                <Tab fx:id="tabSolicitudes" text="📋  Solicitudes">
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+                        <content>
+                            <VBox spacing="12">
+                                <padding>
+                                    <Insets top="12" right="4" bottom="12" left="4"/>
+                                </padding>
+
+                                <VBox styleClass="compras-panel" spacing="10">
+                                    <HBox alignment="CENTER_LEFT" spacing="10">
+                                        <VBox spacing="2">
+                                            <Label text="Solicitudes registradas" styleClass="compras-panel-title"/>
+                                            <Label text="Seleccione una solicitud para consultar su detalle o adjuntar documentos."
+                                                   styleClass="compras-panel-subtitle"/>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button fx:id="btnRefrescarSolicitudes" text="↻  Refrescar"
+                                                styleClass="btn-compras-ghost"
+                                                onAction="#onRefrescarSolicitudes"/>
+                                    </HBox>
+
+                                    <TableView fx:id="tblSolicitudes" prefHeight="210" styleClass="compras-table">
+                                        <placeholder>
+                                            <Label text="No hay solicitudes registradas." styleClass="compras-hint"/>
+                                        </placeholder>
+                                        <columns>
+                                            <TableColumn text="ID" prefWidth="55">
+                                                <cellValueFactory><PropertyValueFactory property="idSolicitud"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Fecha" prefWidth="145">
+                                                <cellValueFactory><PropertyValueFactory property="fechaSolicitud"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Proveedor" prefWidth="150">
+                                                <cellValueFactory><PropertyValueFactory property="proveedor"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Destinatario" prefWidth="150">
+                                                <cellValueFactory><PropertyValueFactory property="solicitadoA"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn fx:id="colEnviadaSolicitud" text="Enviada" prefWidth="110">
+                                                <cellValueFactory><PropertyValueFactory property="solicitado"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn fx:id="colEstadoSolicitud" text="Estado" prefWidth="135">
+                                                <cellValueFactory><PropertyValueFactory property="estado"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Líneas" prefWidth="60">
+                                                <cellValueFactory><PropertyValueFactory property="lineas"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Solicitado" prefWidth="80">
+                                                <cellValueFactory><PropertyValueFactory property="totalSolicitado"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Recibido" prefWidth="80">
+                                                <cellValueFactory><PropertyValueFactory property="totalRecibido"/></cellValueFactory>
+                                            </TableColumn>
+                                        </columns>
+                                    </TableView>
+
+                                    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="compras-actions-bar">
+                                        <Button fx:id="btnVerDetalle" text="👁  Ver detalle"
+                                                styleClass="btn-compras-accion"
+                                                onAction="#onVerDetalleSolicitud"/>
+                                        <Button fx:id="btnAdjuntarDocumento" text="📎  Adjuntar oficio/requisición"
+                                                styleClass="btn-compras-secundario"
+                                                onAction="#onAdjuntarDocumento"/>
+                                        <Label text="Tipo" styleClass="compras-field-label"/>
+                                        <ComboBox fx:id="cbTipoDocumento" prefWidth="150"/>
+                                        <Label text="JPG/PNG · máx. 2 MB" styleClass="compras-hint"/>
+                                    </HBox>
+                                </VBox>
+
+                                <VBox styleClass="compras-panel" spacing="10">
+                                    <HBox alignment="CENTER_LEFT" spacing="10">
+                                        <Label text="Detalle de la solicitud" styleClass="compras-panel-title"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label text="Líneas, cantidades y documentos adjuntos"
+                                               styleClass="compras-panel-subtitle"/>
+                                    </HBox>
+
+                                    <TableView fx:id="tblDetalleSolicitud" prefHeight="130" styleClass="compras-table">
+                                        <placeholder>
+                                            <Label text="Seleccione una solicitud y pulse «Ver detalle»."
+                                                   styleClass="compras-hint"/>
+                                        </placeholder>
+                                        <columns>
+                                            <TableColumn text="Material" prefWidth="110">
+                                                <cellValueFactory><PropertyValueFactory property="idMaterial"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Nombre" prefWidth="220">
+                                                <cellValueFactory><PropertyValueFactory property="nombreMaterial"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Solicitado" prefWidth="85">
+                                                <cellValueFactory><PropertyValueFactory property="cantidadSolicitada"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Recibido" prefWidth="85">
+                                                <cellValueFactory><PropertyValueFactory property="cantidadRecibida"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Pendiente" prefWidth="85">
+                                                <cellValueFactory><PropertyValueFactory property="cantidadPendiente"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Marca" prefWidth="120">
+                                                <cellValueFactory><PropertyValueFactory property="marca"/></cellValueFactory>
+                                            </TableColumn>
+                                        </columns>
+                                    </TableView>
+
+                                    <VBox fx:id="documentosBox" spacing="8">
+                                        <Label text="Documentos adjuntos" styleClass="compras-subsection-title"/>
+                                        <TableView fx:id="tblDocumentos" prefHeight="110" styleClass="compras-table">
+                                            <placeholder>
+                                                <Label text="No hay documentos adjuntos." styleClass="compras-hint"/>
+                                            </placeholder>
+                                            <columns>
+                                                <TableColumn text="Tipo" prefWidth="110">
+                                                    <cellValueFactory><PropertyValueFactory property="tipoDocumento"/></cellValueFactory>
+                                                </TableColumn>
+                                                <TableColumn text="Archivo" prefWidth="220">
+                                                    <cellValueFactory><PropertyValueFactory property="nombreArchivo"/></cellValueFactory>
+                                                </TableColumn>
+                                                <TableColumn text="MIME" prefWidth="100">
+                                                    <cellValueFactory><PropertyValueFactory property="tipoMime"/></cellValueFactory>
+                                                </TableColumn>
+                                                <TableColumn text="Bytes" prefWidth="80">
+                                                    <cellValueFactory><PropertyValueFactory property="tamanoBytes"/></cellValueFactory>
+                                                </TableColumn>
+                                                <TableColumn text="SHA-256" prefWidth="320">
+                                                    <cellValueFactory><PropertyValueFactory property="hashSha256"/></cellValueFactory>
+                                                </TableColumn>
+                                            </columns>
+                                        </TableView>
+                                    </VBox>
+                                </VBox>
+
+                                <TitledPane fx:id="titledNuevaSolicitud" text="＋  Nueva solicitud"
+                                            expanded="false" styleClass="compras-form">
+                                    <VBox spacing="10">
+                                        <padding>
+                                            <Insets top="14" right="16" bottom="14" left="16"/>
+                                        </padding>
+
+                                        <GridPane hgap="12" vgap="10">
+                                            <Label text="Proveedor" styleClass="compras-field-label"
+                                                   GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                            <ComboBox fx:id="cbProveedor" prefWidth="240" maxWidth="240"
+                                                      promptText="Proveedor (opcional)"
+                                                      GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                            <Label text="Destinatario" styleClass="compras-field-label"
+                                                   GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                            <TextField fx:id="txtSolicitadoA" prefWidth="240" maxWidth="240"
+                                                       promptText="Si no hay proveedor registrado"
+                                                       GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                                            <Label text="Observaciones" styleClass="compras-field-label"
+                                                   GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="txtObservacionesSolicitud" prefWidth="520" maxWidth="520"
+                                                       promptText="Detalle adicional de la solicitud (opcional)"
+                                                       GridPane.rowIndex="1" GridPane.columnIndex="1"
+                                                       GridPane.columnSpan="3"/>
+
+                                            <CheckBox fx:id="chkSolicitado" text="Solicitud enviada al proveedor"
+                                                      GridPane.rowIndex="2" GridPane.columnIndex="0"
+                                                      GridPane.columnSpan="4"/>
+
+                                            <Label text="Material" styleClass="compras-field-label"
+                                                   GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                            <ComboBox fx:id="cbMaterialSolicitud" prefWidth="300" maxWidth="300"
+                                                      promptText="Seleccione un material"
+                                                      GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                            <Label text="Cantidad" styleClass="compras-field-label"
+                                                   GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                                            <TextField fx:id="txtCantidadSolicitud" prefWidth="90" maxWidth="90"
+                                                       promptText="0"
+                                                       GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+                                            <Label text="Marca" styleClass="compras-field-label"
+                                                   GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="txtMarcaSolicitud" prefWidth="220" maxWidth="220"
+                                                       promptText="Marca o especificación (opcional)"
+                                                       GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                                            <Button fx:id="btnAgregarLineaSolicitud" text="＋  Agregar línea"
+                                                    styleClass="btn-compras-secundario"
+                                                    onAction="#onAgregarLineaSolicitud"
+                                                    GridPane.rowIndex="4" GridPane.columnIndex="2"
+                                                    GridPane.columnSpan="2"/>
+
+                                            <TableView fx:id="tblLineasSolicitud" prefHeight="110"
+                                                       styleClass="compras-table"
+                                                       GridPane.rowIndex="5" GridPane.columnIndex="0"
+                                                       GridPane.columnSpan="4">
+                                                <placeholder>
+                                                    <Label text="Agregue al menos una línea a la solicitud."
+                                                           styleClass="compras-hint"/>
+                                                </placeholder>
+                                                <columns>
+                                                    <TableColumn text="Material" prefWidth="120">
+                                                        <cellValueFactory><PropertyValueFactory property="idMaterial"/></cellValueFactory>
+                                                    </TableColumn>
+                                                    <TableColumn text="Nombre" prefWidth="280">
+                                                        <cellValueFactory><PropertyValueFactory property="nombreMaterial"/></cellValueFactory>
+                                                    </TableColumn>
+                                                    <TableColumn text="Cantidad" prefWidth="90">
+                                                        <cellValueFactory><PropertyValueFactory property="cantidad"/></cellValueFactory>
+                                                    </TableColumn>
+                                                    <TableColumn text="Marca" prefWidth="160">
+                                                        <cellValueFactory><PropertyValueFactory property="marca"/></cellValueFactory>
+                                                    </TableColumn>
+                                                </columns>
+                                            </TableView>
+                                        </GridPane>
+
+                                        <Label fx:id="lblErrorSolicitud" styleClass="compras-error"
+                                               visible="false" managed="false" wrapText="true"/>
+
+                                        <HBox alignment="CENTER_RIGHT" spacing="10" styleClass="compras-form-footer">
+                                            <Button text="Limpiar" styleClass="btn-compras-ghost"
+                                                    onAction="#onLimpiarSolicitud"/>
+                                            <Button fx:id="btnCrearSolicitud" text="✓  Crear solicitud"
+                                                    styleClass="btn-compras-guardar"
+                                                    onAction="#onCrearSolicitud"/>
+                                        </HBox>
+                                    </VBox>
+                                </TitledPane>
+                            </VBox>
+                        </content>
+                    </ScrollPane>
+                </Tab>
+
+                <!-- ================= INGRESOS ================= -->
+                <Tab fx:id="tabIngresos" text="📥  Ingresos">
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+                        <content>
+                            <VBox spacing="12">
+                                <padding>
+                                    <Insets top="12" right="4" bottom="12" left="4"/>
+                                </padding>
+
+                                <VBox styleClass="compras-panel" spacing="10">
+                                    <HBox alignment="CENTER_LEFT" spacing="10">
+                                        <VBox spacing="2">
+                                            <Label text="Solicitudes para ingresar" styleClass="compras-panel-title"/>
+                                            <Label text="Seleccione una solicitud y cargue sus líneas para registrar la recepción."
+                                                   styleClass="compras-panel-subtitle"/>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button fx:id="btnRefrescarIngresos" text="↻  Refrescar"
+                                                styleClass="btn-compras-ghost"
+                                                onAction="#onRefrescarIngresos"/>
+                                    </HBox>
+
+                                    <TableView fx:id="tblSolicitudesIngreso" prefHeight="150" styleClass="compras-table">
+                                        <placeholder>
+                                            <Label text="No hay solicitudes pendientes de ingreso."
+                                                   styleClass="compras-hint"/>
+                                        </placeholder>
+                                        <columns>
+                                            <TableColumn text="ID" prefWidth="55">
+                                                <cellValueFactory><PropertyValueFactory property="idSolicitud"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Proveedor" prefWidth="170">
+                                                <cellValueFactory><PropertyValueFactory property="proveedor"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Destinatario" prefWidth="170">
+                                                <cellValueFactory><PropertyValueFactory property="solicitadoA"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn fx:id="colEstadoSolicitudIngreso" text="Estado" prefWidth="145">
+                                                <cellValueFactory><PropertyValueFactory property="estado"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Solicitado" prefWidth="85">
+                                                <cellValueFactory><PropertyValueFactory property="totalSolicitado"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Recibido" prefWidth="85">
+                                                <cellValueFactory><PropertyValueFactory property="totalRecibido"/></cellValueFactory>
+                                            </TableColumn>
+                                        </columns>
+                                    </TableView>
+
+                                    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="compras-actions-bar">
+                                        <Button fx:id="btnCargarSolicitudIngreso" text="⬇  Cargar líneas de la solicitud"
+                                                styleClass="btn-compras-accion"
+                                                onAction="#onCargarSolicitudIngreso"/>
+                                        <Label text="Las líneas se muestran en la tabla inferior."
+                                               styleClass="compras-hint"/>
+                                    </HBox>
+                                </VBox>
+
+                                <VBox styleClass="compras-panel" spacing="10">
+                                    <Label text="Líneas de la solicitud seleccionada" styleClass="compras-panel-title"/>
+                                    <TableView fx:id="tblLineasIngreso" prefHeight="120" styleClass="compras-table">
+                                        <placeholder>
+                                            <Label text="Cargue una solicitud para ver sus líneas."
+                                                   styleClass="compras-hint"/>
+                                        </placeholder>
+                                        <columns>
+                                            <TableColumn text="Material" prefWidth="110">
+                                                <cellValueFactory><PropertyValueFactory property="idMaterial"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Nombre" prefWidth="240">
+                                                <cellValueFactory><PropertyValueFactory property="nombreMaterial"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Solicitado" prefWidth="85">
+                                                <cellValueFactory><PropertyValueFactory property="cantidadSolicitada"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Recibido" prefWidth="85">
+                                                <cellValueFactory><PropertyValueFactory property="cantidadRecibida"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Pendiente" prefWidth="85">
+                                                <cellValueFactory><PropertyValueFactory property="cantidadPendiente"/></cellValueFactory>
+                                            </TableColumn>
+                                        </columns>
+                                    </TableView>
+                                </VBox>
+
+                                <TitledPane fx:id="titledIngreso" text="📥  Registrar ingreso"
+                                            expanded="true" styleClass="compras-form">
+                                    <VBox spacing="10">
+                                        <padding>
+                                            <Insets top="14" right="16" bottom="14" left="16"/>
+                                        </padding>
+
+                                        <GridPane hgap="12" vgap="10">
+                                            <CheckBox fx:id="chkMaterialAdicional" text="Es material adicional"
+                                                      onAction="#onCambiarMaterialAdicional"
+                                                      GridPane.rowIndex="0" GridPane.columnIndex="0"
+                                                      GridPane.columnSpan="4"/>
+
+                                            <Label text="Material" styleClass="compras-field-label"
+                                                   GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                            <ComboBox fx:id="cbMaterialIngreso" prefWidth="300" maxWidth="300"
+                                                      promptText="Material adicional"
+                                                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                            <Label text="Cantidad" styleClass="compras-field-label"
+                                                   GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                                            <TextField fx:id="txtCantidadIngreso" prefWidth="90" maxWidth="90"
+                                                       promptText="0"
+                                                       GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                                            <Label text="Estado" styleClass="compras-field-label"
+                                                   GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                            <ComboBox fx:id="cbEstadoIngreso" prefWidth="200" maxWidth="200"
+                                                      GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                            <Label text="Observaciones" styleClass="compras-field-label"
+                                                   GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                                            <TextField fx:id="txtObservacionesIngreso" prefWidth="260" maxWidth="260"
+                                                       promptText="Observaciones de la línea (opcional)"
+                                                       GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                                            <Button fx:id="btnAgregarLineaIngreso" text="＋  Agregar línea"
+                                                    styleClass="btn-compras-secundario"
+                                                    onAction="#onAgregarLineaIngreso"
+                                                    GridPane.rowIndex="3" GridPane.columnIndex="0"
+                                                    GridPane.columnSpan="4"/>
+
+                                            <TableView fx:id="tblLineasIngresoDraft" prefHeight="110"
+                                                       styleClass="compras-table"
+                                                       GridPane.rowIndex="4" GridPane.columnIndex="0"
+                                                       GridPane.columnSpan="4">
+                                                <placeholder>
+                                                    <Label text="Agregue las líneas que se recibieron."
+                                                           styleClass="compras-hint"/>
+                                                </placeholder>
+                                                <columns>
+                                                    <TableColumn text="Material" prefWidth="110">
+                                                        <cellValueFactory><PropertyValueFactory property="idMaterial"/></cellValueFactory>
+                                                    </TableColumn>
+                                                    <TableColumn text="Nombre" prefWidth="240">
+                                                        <cellValueFactory><PropertyValueFactory property="nombreMaterial"/></cellValueFactory>
+                                                    </TableColumn>
+                                                    <TableColumn text="Cantidad" prefWidth="80">
+                                                        <cellValueFactory><PropertyValueFactory property="cantidad"/></cellValueFactory>
+                                                    </TableColumn>
+                                                    <TableColumn fx:id="colEstadoLineaIngreso" text="Estado" prefWidth="170">
+                                                        <cellValueFactory><PropertyValueFactory property="estadoMaterial"/></cellValueFactory>
+                                                    </TableColumn>
+                                                    <TableColumn text="Adicional" prefWidth="75">
+                                                        <cellValueFactory><PropertyValueFactory property="materialAdicional"/></cellValueFactory>
+                                                    </TableColumn>
+                                                    <TableColumn text="Observaciones" prefWidth="220">
+                                                        <cellValueFactory><PropertyValueFactory property="observaciones"/></cellValueFactory>
+                                                    </TableColumn>
+                                                </columns>
+                                            </TableView>
+                                        </GridPane>
+
+                                        <Label fx:id="lblErrorIngreso" styleClass="compras-error"
+                                               visible="false" managed="false" wrapText="true"/>
+
+                                        <HBox alignment="CENTER_RIGHT" spacing="10" styleClass="compras-form-footer">
+                                            <Button text="Limpiar" styleClass="btn-compras-ghost"
+                                                    onAction="#onLimpiarIngreso"/>
+                                            <Button fx:id="btnRegistrarIngreso" text="✓  Registrar ingreso"
+                                                    styleClass="btn-compras-guardar"
+                                                    onAction="#onRegistrarIngreso"/>
+                                        </HBox>
+                                    </VBox>
+                                </TitledPane>
+
+                                <VBox styleClass="compras-panel" spacing="10">
+                                    <Label text="Ingresos registrados" styleClass="compras-panel-title"/>
+                                    <TableView fx:id="tblIngresos" prefHeight="150" styleClass="compras-table">
+                                        <placeholder>
+                                            <Label text="Todavía no hay ingresos registrados."
+                                                   styleClass="compras-hint"/>
+                                        </placeholder>
+                                        <columns>
+                                            <TableColumn text="ID" prefWidth="55">
+                                                <cellValueFactory><PropertyValueFactory property="idIngreso"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Solicitud" prefWidth="75">
+                                                <cellValueFactory><PropertyValueFactory property="idSolicitud"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Fecha" prefWidth="145">
+                                                <cellValueFactory><PropertyValueFactory property="fechaIngreso"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Proveedor" prefWidth="160">
+                                                <cellValueFactory><PropertyValueFactory property="proveedor"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Recibido" prefWidth="80">
+                                                <cellValueFactory><PropertyValueFactory property="totalRecibido"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Usuario" prefWidth="110">
+                                                <cellValueFactory><PropertyValueFactory property="usuario"/></cellValueFactory>
+                                            </TableColumn>
+                                        </columns>
+                                    </TableView>
+                                </VBox>
+                            </VBox>
+                        </content>
+                    </ScrollPane>
+                </Tab>
+
+                <!-- ================= DEVOLUCIONES ================= -->
+                <Tab fx:id="tabDevoluciones" text="↩  Devoluciones">
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+                        <content>
+                            <VBox spacing="12">
+                                <padding>
+                                    <Insets top="12" right="4" bottom="12" left="4"/>
+                                </padding>
+
+                                <VBox styleClass="compras-panel" spacing="10">
+                                    <HBox alignment="CENTER_LEFT" spacing="10">
+                                        <VBox spacing="2">
+                                            <Label text="Ingresos registrados" styleClass="compras-panel-title"/>
+                                            <Label text="Seleccione un ingreso para devolver material al proveedor."
+                                                   styleClass="compras-panel-subtitle"/>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button fx:id="btnRefrescarDevoluciones" text="↻  Refrescar"
+                                                styleClass="btn-compras-ghost"
+                                                onAction="#onRefrescarDevoluciones"/>
+                                    </HBox>
+
+                                    <TableView fx:id="tblIngresosDevolucion" prefHeight="170" styleClass="compras-table">
+                                        <placeholder>
+                                            <Label text="No hay ingresos disponibles para devolución."
+                                                   styleClass="compras-hint"/>
+                                        </placeholder>
+                                        <columns>
+                                            <TableColumn text="ID" prefWidth="55">
+                                                <cellValueFactory><PropertyValueFactory property="idIngreso"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Solicitud" prefWidth="75">
+                                                <cellValueFactory><PropertyValueFactory property="idSolicitud"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Proveedor" prefWidth="180">
+                                                <cellValueFactory><PropertyValueFactory property="proveedor"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Recibido" prefWidth="80">
+                                                <cellValueFactory><PropertyValueFactory property="totalRecibido"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Fecha" prefWidth="145">
+                                                <cellValueFactory><PropertyValueFactory property="fechaIngreso"/></cellValueFactory>
+                                            </TableColumn>
+                                        </columns>
+                                    </TableView>
+
+                                    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="compras-actions-bar">
+                                        <Button fx:id="btnCargarIngresoDevolucion" text="⬇  Cargar líneas del ingreso"
+                                                styleClass="btn-compras-accion"
+                                                onAction="#onCargarIngresoDevolucion"/>
+                                        <Label text="Las líneas del ingreso se muestran en la tabla inferior."
+                                               styleClass="compras-hint"/>
+                                    </HBox>
+                                </VBox>
+
+                                <VBox styleClass="compras-panel" spacing="10">
+                                    <Label text="Líneas del ingreso seleccionado" styleClass="compras-panel-title"/>
+                                    <TableView fx:id="tblDetalleDevolucion" prefHeight="150" styleClass="compras-table">
+                                        <placeholder>
+                                            <Label text="Cargue un ingreso para ver sus líneas."
+                                                   styleClass="compras-hint"/>
+                                        </placeholder>
+                                        <columns>
+                                            <TableColumn text="Línea" prefWidth="60">
+                                                <cellValueFactory><PropertyValueFactory property="idDetalleIngreso"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Material" prefWidth="110">
+                                                <cellValueFactory><PropertyValueFactory property="idMaterial"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Nombre" prefWidth="220">
+                                                <cellValueFactory><PropertyValueFactory property="nombreMaterial"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Cantidad" prefWidth="80">
+                                                <cellValueFactory><PropertyValueFactory property="cantidad"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn fx:id="colEstadoDetalleDevolucion" text="Estado" prefWidth="170">
+                                                <cellValueFactory><PropertyValueFactory property="estadoMaterial"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Devuelto" prefWidth="80">
+                                                <cellValueFactory><PropertyValueFactory property="cantidadDevuelta"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Disponible" prefWidth="85">
+                                                <cellValueFactory><PropertyValueFactory property="cantidadDisponibleDevolver"/></cellValueFactory>
+                                            </TableColumn>
+                                        </columns>
+                                    </TableView>
+                                </VBox>
+
+                                <TitledPane fx:id="titledDevolucion" text="↩  Registrar devolución"
+                                            expanded="true" styleClass="compras-form">
+                                    <VBox spacing="10">
+                                        <padding>
+                                            <Insets top="14" right="16" bottom="14" left="16"/>
+                                        </padding>
+
+                                        <GridPane hgap="12" vgap="10">
+                                            <Label text="Cantidad" styleClass="compras-field-label"
+                                                   GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="txtCantidadDevolucion" prefWidth="100" maxWidth="100"
+                                                       promptText="0"
+                                                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                            <Label text="Motivo" styleClass="compras-field-label"
+                                                   GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                            <TextField fx:id="txtMotivoDevolucion" prefWidth="360" maxWidth="360"
+                                                       promptText="Motivo de la devolución"
+                                                       GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                                        </GridPane>
+
+                                        <Label fx:id="lblErrorDevolucion" styleClass="compras-error"
+                                               visible="false" managed="false" wrapText="true"/>
+
+                                        <HBox alignment="CENTER_RIGHT" spacing="10" styleClass="compras-form-footer">
+                                            <Button text="Limpiar" styleClass="btn-compras-ghost"
+                                                    onAction="#onLimpiarDevolucion"/>
+                                            <Button fx:id="btnRegistrarDevolucion" text="↩  Registrar devolución"
+                                                    styleClass="btn-compras-peligro"
+                                                    onAction="#onRegistrarDevolucion"/>
+                                        </HBox>
+                                    </VBox>
+                                </TitledPane>
+
+                                <VBox styleClass="compras-panel" spacing="10">
+                                    <Label text="Devoluciones registradas" styleClass="compras-panel-title"/>
+                                    <TableView fx:id="tblDevoluciones" prefHeight="150" styleClass="compras-table">
+                                        <placeholder>
+                                            <Label text="Todavía no hay devoluciones registradas."
+                                                   styleClass="compras-hint"/>
+                                        </placeholder>
+                                        <columns>
+                                            <TableColumn text="ID" prefWidth="55">
+                                                <cellValueFactory><PropertyValueFactory property="idDevolucion"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Fecha" prefWidth="145">
+                                                <cellValueFactory><PropertyValueFactory property="fechaDevolucion"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Proveedor" prefWidth="160">
+                                                <cellValueFactory><PropertyValueFactory property="proveedor"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Material" prefWidth="100">
+                                                <cellValueFactory><PropertyValueFactory property="idMaterial"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Cantidad" prefWidth="80">
+                                                <cellValueFactory><PropertyValueFactory property="cantidad"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Motivo" prefWidth="260">
+                                                <cellValueFactory><PropertyValueFactory property="motivo"/></cellValueFactory>
+                                            </TableColumn>
+                                        </columns>
+                                    </TableView>
+                                </VBox>
+                            </VBox>
+                        </content>
+                    </ScrollPane>
+                </Tab>
+
+                <!-- ================= PROVEEDORES ================= -->
+                <Tab fx:id="tabProveedores" text="🏢  Proveedores">
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+                        <content>
+                            <VBox spacing="12">
+                                <padding>
+                                    <Insets top="12" right="4" bottom="12" left="4"/>
+                                </padding>
+
+                                <VBox styleClass="compras-panel" spacing="10">
+                                    <HBox alignment="CENTER_LEFT" spacing="10">
+                                        <VBox spacing="2">
+                                            <Label text="Proveedores registrados" styleClass="compras-panel-title"/>
+                                            <Label text="Consulte los proveedores activos para asociarlos a nuevas solicitudes."
+                                                   styleClass="compras-panel-subtitle"/>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button fx:id="btnRefrescarProveedores" text="↻  Refrescar"
+                                                styleClass="btn-compras-ghost"
+                                                onAction="#onRefrescarProveedores"/>
+                                    </HBox>
+
+                                    <TableView fx:id="tblProveedores" prefHeight="260" styleClass="compras-table">
+                                        <placeholder>
+                                            <Label text="No hay proveedores registrados."
+                                                   styleClass="compras-hint"/>
+                                        </placeholder>
+                                        <columns>
+                                            <TableColumn text="ID" prefWidth="55">
+                                                <cellValueFactory><PropertyValueFactory property="idProveedor"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Nombre" prefWidth="220">
+                                                <cellValueFactory><PropertyValueFactory property="nombre"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Contacto" prefWidth="150">
+                                                <cellValueFactory><PropertyValueFactory property="contacto"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Teléfono" prefWidth="120">
+                                                <cellValueFactory><PropertyValueFactory property="telefono"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Correo" prefWidth="200">
+                                                <cellValueFactory><PropertyValueFactory property="correo"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn fx:id="colActivoProveedor" text="Estado" prefWidth="100">
+                                                <cellValueFactory><PropertyValueFactory property="activo"/></cellValueFactory>
+                                            </TableColumn>
+                                        </columns>
+                                    </TableView>
+                                </VBox>
+
+                                <TitledPane fx:id="titledNuevoProveedor" text="＋  Nuevo proveedor"
+                                            expanded="false" styleClass="compras-form">
+                                    <VBox spacing="10">
+                                        <padding>
+                                            <Insets top="14" right="16" bottom="14" left="16"/>
+                                        </padding>
+
+                                        <GridPane hgap="12" vgap="10">
+                                            <Label text="Nombre" styleClass="compras-field-label"
+                                                   GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="txtProveedorNombre" prefWidth="300" maxWidth="300"
+                                                       promptText="Nombre o razón social"
+                                                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                            <Label text="Contacto" styleClass="compras-field-label"
+                                                   GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                            <TextField fx:id="txtProveedorContacto" prefWidth="220" maxWidth="220"
+                                                       promptText="Persona de contacto"
+                                                       GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                                            <Label text="Teléfono" styleClass="compras-field-label"
+                                                   GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="txtProveedorTelefono" prefWidth="180" maxWidth="180"
+                                                       promptText="Número de teléfono"
+                                                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                            <Label text="Correo" styleClass="compras-field-label"
+                                                   GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                                            <TextField fx:id="txtProveedorCorreo" prefWidth="220" maxWidth="220"
+                                                       promptText="correo@ejemplo.com"
+                                                       GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                                            <Label text="Dirección" styleClass="compras-field-label"
+                                                   GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                            <TextField fx:id="txtProveedorDireccion" prefWidth="520" maxWidth="520"
+                                                       promptText="Dirección del proveedor (opcional)"
+                                                       GridPane.rowIndex="2" GridPane.columnIndex="1"
+                                                       GridPane.columnSpan="3"/>
+                                        </GridPane>
+
+                                        <Label fx:id="lblErrorProveedor" styleClass="compras-error"
+                                               visible="false" managed="false" wrapText="true"/>
+
+                                        <HBox alignment="CENTER_RIGHT" spacing="10" styleClass="compras-form-footer">
+                                            <Button text="Limpiar" styleClass="btn-compras-ghost"
+                                                    onAction="#onLimpiarProveedor"/>
+                                            <Button fx:id="btnCrearProveedor" text="✓  Crear proveedor"
+                                                    styleClass="btn-compras-guardar"
+                                                    onAction="#onCrearProveedor"/>
+                                        </HBox>
+                                    </VBox>
+                                </TitledPane>
+                            </VBox>
+                        </content>
+                    </ScrollPane>
+                </Tab>
+
+                <!-- ================= BITÁCORA ================= -->
+                <Tab fx:id="tabBitacora" text="📝  Bitácora">
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+                        <content>
+                            <VBox spacing="12">
+                                <padding>
+                                    <Insets top="12" right="4" bottom="12" left="4"/>
+                                </padding>
+
+                                <VBox styleClass="compras-panel" spacing="10">
+                                    <VBox spacing="2">
+                                        <Label text="Bitácora de auditoría" styleClass="compras-panel-title"/>
+                                        <Label text="Consulte los movimientos registrados por módulo y rango de fechas."
+                                               styleClass="compras-panel-subtitle"/>
+                                    </VBox>
+
+                                    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="compras-filters">
+                                        <Label text="Módulo" styleClass="compras-field-label"/>
+                                        <ComboBox fx:id="cbModuloBitacora" prefWidth="150"/>
+                                        <Label text="Desde" styleClass="compras-field-label"/>
+                                        <DatePicker fx:id="dpDesdeBitacora" prefWidth="140" promptText="Desde"/>
+                                        <Label text="Hasta" styleClass="compras-field-label"/>
+                                        <DatePicker fx:id="dpHastaBitacora" prefWidth="140" promptText="Hasta"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button fx:id="btnRefrescarBitacora" text="🔎  Filtrar"
+                                                styleClass="btn-compras-accion"
+                                                onAction="#onRefrescarBitacora"/>
+                                    </HBox>
+
+                                    <TableView fx:id="tblBitacora" prefHeight="480" styleClass="compras-table">
+                                        <placeholder>
+                                            <Label text="No hay movimientos para los filtros seleccionados."
+                                                   styleClass="compras-hint"/>
+                                        </placeholder>
+                                        <columns>
+                                            <TableColumn text="ID" prefWidth="60">
+                                                <cellValueFactory><PropertyValueFactory property="idBitacora"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Fecha" prefWidth="135">
+                                                <cellValueFactory><PropertyValueFactory property="fecha"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Usuario" prefWidth="100">
+                                                <cellValueFactory><PropertyValueFactory property="usuario"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Persona" prefWidth="140">
+                                                <cellValueFactory><PropertyValueFactory property="nombrePersona"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Módulo" prefWidth="100">
+                                                <cellValueFactory><PropertyValueFactory property="modulo"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Acción" prefWidth="130">
+                                                <cellValueFactory><PropertyValueFactory property="accion"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Entidad" prefWidth="110">
+                                                <cellValueFactory><PropertyValueFactory property="entidad"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="ID entidad" prefWidth="80">
+                                                <cellValueFactory><PropertyValueFactory property="idEntidad"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Detalle" prefWidth="240">
+                                                <cellValueFactory><PropertyValueFactory property="detalle"/></cellValueFactory>
+                                            </TableColumn>
+                                        </columns>
+                                    </TableView>
+                                </VBox>
+                            </VBox>
+                        </content>
+                    </ScrollPane>
+                </Tab>
+
+                <!-- ================= EXTRAVÍOS ================= -->
+                <Tab fx:id="tabExtravios" text="⚠  Extravíos">
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+                        <content>
+                            <VBox spacing="12">
+                                <padding>
+                                    <Insets top="12" right="4" bottom="12" left="4"/>
+                                </padding>
+
+                                <VBox styleClass="compras-panel" spacing="10">
+                                    <VBox spacing="2">
+                                        <Label text="Extravíos auditados" styleClass="compras-panel-title"/>
+                                        <Label text="Consulte los extravíos registrados en el rango de fechas seleccionado."
+                                               styleClass="compras-panel-subtitle"/>
+                                    </VBox>
+
+                                    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="compras-filters">
+                                        <Label text="Desde" styleClass="compras-field-label"/>
+                                        <DatePicker fx:id="dpDesdeExtravio" prefWidth="140" promptText="Desde"/>
+                                        <Label text="Hasta" styleClass="compras-field-label"/>
+                                        <DatePicker fx:id="dpHastaExtravio" prefWidth="140" promptText="Hasta"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button fx:id="btnRefrescarExtravios" text="🔎  Filtrar"
+                                                styleClass="btn-compras-accion"
+                                                onAction="#onRefrescarExtravios"/>
+                                    </HBox>
+
+                                    <TableView fx:id="tblExtravios" prefHeight="480" styleClass="compras-table">
+                                        <placeholder>
+                                            <Label text="No hay extravíos para los filtros seleccionados."
+                                                   styleClass="compras-hint"/>
+                                        </placeholder>
+                                        <columns>
+                                            <TableColumn text="Detalle" prefWidth="80">
+                                                <cellValueFactory><PropertyValueFactory property="idDetalle"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Fecha" prefWidth="135">
+                                                <cellValueFactory><PropertyValueFactory property="fechaVisita"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Empleado" prefWidth="160">
+                                                <cellValueFactory><PropertyValueFactory property="empleado"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="ID empleado" prefWidth="105">
+                                                <cellValueFactory><PropertyValueFactory property="empleadoId"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Material" prefWidth="90">
+                                                <cellValueFactory><PropertyValueFactory property="idMaterial"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Nombre" prefWidth="180">
+                                                <cellValueFactory><PropertyValueFactory property="nombreMaterial"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Cantidad" prefWidth="85">
+                                                <cellValueFactory><PropertyValueFactory property="cantidad"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Denuncia" prefWidth="110">
+                                                <cellValueFactory><PropertyValueFactory property="numeroDenuncia"/></cellValueFactory>
+                                            </TableColumn>
+                                            <TableColumn text="Observaciones" prefWidth="190">
+                                                <cellValueFactory><PropertyValueFactory property="observaciones"/></cellValueFactory>
+                                            </TableColumn>
+                                        </columns>
+                                    </TableView>
+                                </VBox>
+                            </VBox>
+                        </content>
+                    </ScrollPane>
+                </Tab>
+            </TabPane>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,141 @@
+/*
+ * ═══════════════════════════════════════════════════════════════════════
+ *  INVENTARIO RR.HH. — Congreso de la República de Guatemala
+ *  Estilos para Alertas y Diálogos Institucionales
+ *
+ *  Paleta:
+ *    Azul Congreso   #0c1e33
+ *    Azul Inst.      #1e3a5f
+ *    Oro Heráldico   #c59b27
+ *    Error           #b91c1c
+ *    Éxito           #15803d
+ *    Advertencia     #b45309
+ * ═══════════════════════════════════════════════════════════════════════
+ */
+
+
+/* ────────── BASE DEL DIÁLOGO ────────── */
+
+.congreso-dialog .dialog-pane {
+    -fx-background-color: #ffffff;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 20, 0, 0, 4);
+}
+
+.congreso-dialog .dialog-pane .header-panel {
+    -fx-background-color: #0c1e33;
+    -fx-padding: 18 24 18 24;
+}
+
+.congreso-dialog .dialog-pane .header-panel .label {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.congreso-dialog .dialog-pane .content.label {
+    -fx-padding: 20 24 16 24;
+    -fx-font-size: 13px;
+    -fx-text-fill: #1a1a2e;
+    -fx-wrap-text: true;
+}
+
+.congreso-dialog .dialog-pane > .button-bar > .container {
+    -fx-background-color: #f8fafc;
+    -fx-padding: 14 24 14 24;
+    -fx-border-color: #e2e8f0 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.congreso-dialog .dialog-pane > .button-bar .button {
+    -fx-background-color: #1e3a5f;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 24 8 24;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(30, 58, 95, 0.20), 4, 0, 0, 1);
+}
+
+.congreso-dialog .dialog-pane > .button-bar .button:hover {
+    -fx-background-color: #254a75;
+    -fx-effect: dropshadow(gaussian, rgba(30, 58, 95, 0.30), 6, 0, 0, 2);
+}
+
+.congreso-dialog .dialog-pane > .button-bar .button:pressed {
+    -fx-background-color: #163050;
+}
+
+
+/* ────────── VARIANTE: ERROR ────────── */
+
+.congreso-alert-error .dialog-pane {
+    -fx-border-color: #b91c1c;
+    -fx-border-width: 0 0 0 5;
+}
+
+.congreso-alert-error .dialog-pane .header-panel {
+    -fx-background-color: linear-gradient(to right, #0c1e33, #1a0a0a);
+}
+
+.congreso-alert-error .dialog-pane .header-panel .label {
+    -fx-text-fill: #fca5a5;
+}
+
+
+/* ────────── VARIANTE: INFORMACIÓN / ÉXITO ────────── */
+
+.congreso-alert-info .dialog-pane {
+    -fx-border-color: #c59b27;
+    -fx-border-width: 0 0 0 5;
+}
+
+.congreso-alert-info .dialog-pane .header-panel {
+    -fx-background-color: linear-gradient(to right, #0c1e33, #1a1507);
+}
+
+.congreso-alert-info .dialog-pane .header-panel .label {
+    -fx-text-fill: #fde68a;
+}
+
+.congreso-alert-info .dialog-pane > .button-bar .button {
+    -fx-background-color: linear-gradient(to bottom, #d4a832, #b8882a);
+}
+
+.congreso-alert-info .dialog-pane > .button-bar .button:hover {
+    -fx-background-color: linear-gradient(to bottom, #e0b53d, #c59b27);
+}
+
+
+/* ────────── VARIANTE: CONFIRMACIÓN ────────── */
+
+.congreso-alert-confirm .dialog-pane {
+    -fx-border-color: #1e3a5f;
+    -fx-border-width: 0 0 0 5;
+}
+
+.congreso-alert-confirm .dialog-pane .header-panel {
+    -fx-background-color: #0c1e33;
+}
+
+.congreso-alert-confirm .dialog-pane > .button-bar .button {
+    -fx-background-color: #1e3a5f;
+}
+
+/* Botón "Cancelar" en confirmaciones */
+.congreso-alert-confirm .dialog-pane > .button-bar .button:cancel-button {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #1e3a5f;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+}
+
+.congreso-alert-confirm .dialog-pane > .button-bar .button:cancel-button:hover {
+    -fx-background-color: #f0f2f5;
+    -fx-border-color: #1e3a5f;
+}
